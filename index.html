@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Random Quote Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    h1 { color: #333; }
+    #quote {
+      margin: 20px;
+      font-size: 20px;
+      font-style: italic;
+      text-align: center;
+      color: #444;
+    }
+    button {
+      background-color: #0078ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #005fd1;
+    }
+  </style>
+</head>
+<body>
+  <h1>Random Quote Generator</h1>
+  <p id="quote">Click the button to see a quote!</p>
+  <button onclick="newQuote()">New Quote</button>
+
+  <script>
+    const quotes = [
+      "The best way to get started is to quit talking and begin doing.",
+      "Success is not final, failure is not fatal: It is the courage to continue that counts.",
+      "Dream big. Start small. Act now.",
+      "Don’t let yesterday take up too much of today.",
+      "It always seems impossible until it’s done."
+    ];
+    
+    function newQuote() {
+      const random = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quote").innerText = quotes[random];
+    }
+  </script>
+</body>
+</html>
